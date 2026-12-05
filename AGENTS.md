@@ -48,7 +48,7 @@ There is no test suite; lint + typecheck are the verification.
 
 Refined over 11 review rounds; keep these decisions when touching the UI.
 
-- Tokens: background `#0A0A0A` · cards `#18181B` with border `#27272A` · foreground `#FAFAFA` · muted `#A1A1AA` · accent emerald `#34D399` · hover emerald `#6EE7B7` · radius 24px · font Inter (`next/font` in `layout.tsx`; the page also inlines the Google Fonts `@import`).
+- Tokens: background `#0A0A0A` · cards `#18181B` with border `#27272A` · foreground `#FAFAFA` · muted `#A1A1AA` · accent emerald `#34D399` · hover emerald `#6EE7B7` · radius 24px · font Inter (`next/font` in `layout.tsx`, exposed as `--font-inter` and used via `var(--font-inter)`).
 - Quiet chrome: one bright element per page; everything else stays muted.
 - Hover scale only on interactive cards (`a.card`, `scale(1.02)`) — never on static cards or chips.
 - Stack chips carry a status dot: `now` = emerald `#34D399`, `past` = `#52525B`; sort `now` first with a stable sort at render, and keep the legend above the grid.
@@ -61,7 +61,7 @@ Refined over 11 review rounds; keep these decisions when touching the UI.
 - `src/app/ContactList.tsx` — the only client island (`'use client'`): copy-email button with clipboard write and status reset.
 - `src/app/about/page.tsx`, `src/app/project/page.tsx` — `redirect("/")`; old URLs keep working, content lives on the home page.
 - `src/app/layout.tsx` — root layout, metadata, Inter via `next/font`; `src/app/not-found.tsx` — themed 404.
-- There is no `src/app/components/`; `BackendSkill.tsx`, `FrontendSkill.tsx`, `Other.tsx` remain but are unused legacy files.
+- There is no `src/app/components/`.
 - `public/` — static assets (project images, SVG icons).
 
 ## Git

@@ -70,7 +70,6 @@ export default function ContactList() {
         <button
           type="button"
           className="vlink break-all"
-          aria-label="Copy email address"
           onClick={copyEmail}
         >
           {copyLabel[copyState]}

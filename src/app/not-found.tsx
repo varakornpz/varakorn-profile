@@ -6,8 +6,7 @@ export default function NotFound() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-            .nf { background:#0A0A0A; color:#FAFAFA; font-family:'Inter',ui-sans-serif,sans-serif; color-scheme:dark; }
+            .nf { background:#0A0A0A; color:#FAFAFA; font-family:var(--font-inter),ui-sans-serif,sans-serif; color-scheme:dark; }
             .nf .slabel { color:#A1A1AA; font-size:12px; line-height:16px; letter-spacing:0.02em; }
             .nf .muted { color:#A1A1AA; text-wrap:balance; }
             .nf .h-404 { font-size:clamp(2rem,5.5vw,3.25rem); line-height:1.08; letter-spacing:-0.02em; font-weight:500; text-wrap:balance; }

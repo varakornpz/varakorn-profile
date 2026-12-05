@@ -26,8 +26,7 @@ A work journal for this repo. It records work done here — by humans or agents 
 
 ## Current Backlog
 
-- Component name `ProjectCaed` misspelled in `src/app/project/ProjectCard.tsx`
-- `README.md` is still the create-next-app template (mentions npm/yarn although bun is used)
+- `README.md` is still mostly the create-next-app template (run command now uses bun only)
 - Tailwind 3 → 4 migration (deferred by the staged-upgrade plan)
 - TypeScript 5 → 7 upgrade (deferred by the staged-upgrade plan)
 

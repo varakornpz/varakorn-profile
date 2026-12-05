@@ -1,13 +1,6 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { IoMdOpen } from "react-icons/io";
 import ContactList from "./ContactList";
-
-export const metadata: Metadata = {
-  title: "Varakorn Kaewmanee",
-  description:
-    "Second-year Computer Engineering student at Kasetsart University. I build and ship websites, Discord bots and small tools.",
-};
 
 const facts = [
   { label: "Location", value: "Bangkok, Thailand" },
@@ -90,11 +83,12 @@ export default function Home() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-            .rbento { background:#0A0A0A; color:#FAFAFA; font-family:'Inter',ui-sans-serif,sans-serif; color-scheme:dark; }
+            .rbento { background:#0A0A0A; color:#FAFAFA; font-family:var(--font-inter),ui-sans-serif,sans-serif; color-scheme:dark; }
             .rbento .card { background:#18181B; border:1px solid #27272A; border-radius:24px; box-shadow:0 4px 6px rgba(0,0,0,0.4); }
-            .rbento a.card { transition:transform 0.2s ease; }
-            .rbento a.card:hover { transform:scale(1.02); }
+            @media (prefers-reduced-motion: no-preference) {
+              .rbento a.card { transition:transform 0.2s ease; }
+              .rbento a.card:hover { transform:scale(1.02); }
+            }
             .rbento .card-open { color:#A1A1AA; transition:color 0.2s ease; }
             .rbento a.card:hover .card-open { color:#6EE7B7; }
             .rbento .tag { background:#27272A; border-radius:6px; padding:4px 10px; font-size:12px; line-height:16px; color:#D4D4D8; }
@@ -235,7 +229,7 @@ export default function Home() {
                 <div className="relative aspect-[16/10]">
                   <Image
                     src={p.image}
-                    alt={p.name}
+                    alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="rounded-xl object-cover object-top"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase : new URL("https://profile.varakorn.net"),
@@ -10,14 +10,7 @@ export const metadata: Metadata = {
   description:
     "Second-year Computer Engineering student at Kasetsart University. I build and ship websites, Discord bots and small tools.",
   icons : {
-    icon : "./varakorn_favicon.png"
-  },
-  openGraph : {
-    images : [{
-      url : "./opengraph-image.png",
-      width : 1200,
-      height : 630
-    }],
+    icon : "/varakorn_favicon.png"
   }
 };
 
@@ -28,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-[#0A0A0A]`}>
+      <body className={`${inter.variable} bg-[#0A0A0A]`}>
         {children}
       </body>
     </html>
