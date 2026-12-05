@@ -113,8 +113,8 @@ export default function BentoDarkMockup() {
         <section>
           <h1 className="h-hero">Varakorn Kaewmanee</h1>
           <p className="mt-4 max-w-3xl text-[15px] leading-7 text-[#A1A1AA]">
-            Grade 12 student at Surat Thani School. I build and ship websites,
-            Discord bots and small tools.
+            Second-year Computer Engineering student at Kasetsart University. I
+            build and ship websites, Discord bots and small tools.
           </p>
           <p className="mt-4 flex items-center gap-2.5 text-sm text-[#A1A1AA]">
             <span className="dot" />
@@ -128,8 +128,8 @@ export default function BentoDarkMockup() {
           <div className="card mt-4 grid grid-cols-1 gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-8">
             <div>
               <p className="text-[15px] leading-7 text-[#A1A1AA]">
-                Grade 12 student at Surat Thani School, Surat Thani, Thailand. I
-                spend my free time coding and put what I finish online.
+                Second-year Computer Engineering student at Kasetsart University.
+                I spend my free time coding and put what I finish online.
               </p>
               <dl className="mt-6 flex flex-col divide-y divide-[#27272A] text-sm">
                 {facts.map((f) => (
