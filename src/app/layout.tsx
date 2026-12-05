@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/Navbar";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase : new URL("https://profile.varakorn.net"),
   title: "Varakorn Kaewmanee",
-  description: "Come to my website to waste your time.",
+  description:
+    "Second-year Computer Engineering student at Kasetsart University. I build and ship websites, Discord bots and small tools.",
   icons : {
     icon : "./varakorn_favicon.png"
   },
@@ -28,8 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <Navbar />
+      <body className={`${inter.className} bg-[#0A0A0A]`}>
         {children}
       </body>
     </html>

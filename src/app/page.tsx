@@ -1,66 +1,279 @@
-import SocialMedia from "./SocialMedia";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { IoMdOpen } from "react-icons/io";
+import ContactList from "./ContactList";
 
+export const metadata: Metadata = {
+  title: "Varakorn Kaewmanee",
+  description:
+    "Second-year Computer Engineering student at Kasetsart University. I build and ship websites, Discord bots and small tools.",
+};
 
-export default function Home() {
+const facts = [
+  { label: "Location", value: "Bangkok, Thailand" },
+  { label: "Focus", value: "Websites, Discord bots, small tools" },
+];
+
+type StackStatus = "now" | "past";
+
+type StackItem = { name: string; status: StackStatus };
+
+const stackGroups: { label: string; items: StackItem[] }[] = [
+  {
+    label: "Frontend",
+    items: [
+      { name: "JavaScript", status: "now" },
+      { name: "TypeScript", status: "now" },
+      { name: "React", status: "now" },
+      { name: "Redux", status: "past" },
+      { name: "Next.js", status: "now" },
+      { name: "Tailwind", status: "now" },
+      { name: "Bootstrap", status: "past" },
+      { name: "Bulma", status: "past" },
+    ],
+  },
+  {
+    label: "Backend",
+    items: [
+      { name: "Node.js", status: "now" },
+      { name: "Express.js", status: "past" },
+      { name: "Elysia", status: "now" },
+      { name: "Prisma", status: "now" },
+      { name: "Go", status: "now" },
+      { name: "MySQL", status: "past" },
+      { name: "Supabase", status: "now" },
+    ],
+  },
+  {
+    label: "Other",
+    items: [
+      { name: "C", status: "now" },
+      { name: "C++", status: "now" },
+      { name: "Python", status: "past" },
+      { name: "Ubuntu", status: "now" },
+      { name: "Premiere Pro", status: "past" },
+      { name: "After Effects", status: "past" },
+    ],
+  },
+];
+
+const projects = [
+  {
+    name: "Stackybit",
+    href: "https://stackybit.com/",
+    image: "/image/stackybit.png",
+    blurb:
+      "My personal site and project hub — a home for the projects I build, including StackyCraft.",
+    tags: ["SvelteKit", "Tailwind"],
+  },
+  {
+    name: "StackyCraft",
+    href: "https://stackybit.com/discord/bot/stackycraft",
+    image: "/image/stackycraft.png",
+    blurb:
+      "A Discord bot that pings Minecraft servers — Java or Bedrock — and shows live status, player count and version right in the channel.",
+    tags: ["Elysia", "Stripe"],
+  },
+];
+
+function SectionLabel({ order, title }: { order: string; title: string }) {
   return (
-    <>
-    <main className="">
-      <div className="z-0 bg-gray-900 h-screen flex pb-28 flex-col" id="sec1">
-        <div className="sm:my-14 sm:pt-20 mt-24 sm:ml-36 text-white sm:text-4xl animate-fade-in-up">
-          <h1 className='sm:text-6xl text-4xl sm:pl-0 pl-5 font-bold'>Guess <span className='sm:hidden bg-gradient-to-r text-transparent bg-clip-text from-white to-green-300'>what?</span><span className='sm:inline hidden'>What?</span></h1>
-            <div className="flex sm:pl-0 pl-5 sm:flex-row flex-col sm:gap-2 gap-0">
-                <h1 className='sm:text-6xl text-4xl'>I'm</h1>
-                <h1 className="font-bold sm:pl-0 pl-0 sm:text-6xl text-4xl bg-gradient-to-r from-blue-400 to-green-300 text-transparent bg-clip-text">Varakorn Kaewmanee</h1>
-            </div>
-          <h1 className='sm:pl-0 pl-5'>and I did absolutely nothing. o(*￣︶￣*)o</h1>
-          <div className="mt-4">
-            <SocialMedia/>
-          </div>
-        </div>
-        </div>
-
-
-      
-
-    </main>
-          <div className='absolute sm:top-28 top-14 sm:left-[75%] left-52 sm:w-60 sm:h-60 w-32 h-32 bg-blue-400 rounded-full  filter blur-3xl mix-blend-screen opacity-70 move1'></div>
-          <div className='absolute sm:top-28 top-14 sm:left-[80%] left-56 sm:w-60 sm:h-60 w-32 h-32 bg-cyan-300  rounded-full filter blur-3xl mix-blend-screen opacity-70 move2'></div>
-    </>
+    <p className="slabel">
+      {order} · {title}
+    </p>
   );
 }
 
-{/* 
-        <div className="sm:mt-0 mt-4 sm:ml-36 ml-5 flex flex-col sm:w-auto w-11/12">
-          <div className='bg-slate-900 w-fit px-6 py-4 border border-solid rounded-sm border-slate-500'>
-            <h1 className="text-white sm:text-2xl text-xl font-bold">About Me</h1>
-            <div className="text-white sm:text-xl text-base italic pl-5 flex flex-col gap-3">
-              <h2>{"> I study in grade 12 at Surat Thani School."}</h2>
-              <h2>{"> I like to code in my free time."}</h2>
-            </div> 
+export default function Home() {
+  return (
+    <div className="rbento min-h-screen">
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+            .rbento { background:#0A0A0A; color:#FAFAFA; font-family:'Inter',ui-sans-serif,sans-serif; color-scheme:dark; }
+            .rbento .card { background:#18181B; border:1px solid #27272A; border-radius:24px; box-shadow:0 4px 6px rgba(0,0,0,0.4); }
+            .rbento a.card { transition:transform 0.2s ease; }
+            .rbento a.card:hover { transform:scale(1.02); }
+            .rbento .card-open { color:#A1A1AA; transition:color 0.2s ease; }
+            .rbento a.card:hover .card-open { color:#6EE7B7; }
+            .rbento .tag { background:#27272A; border-radius:6px; padding:4px 10px; font-size:12px; line-height:16px; color:#D4D4D8; }
+            .rbento .muted { color:#A1A1AA; }
+            .rbento .slabel { color:#A1A1AA; font-size:12px; line-height:16px; letter-spacing:0.02em; }
+            .rbento a.link { color:#A1A1AA; transition:color 0.2s ease; }
+            .rbento a.link:hover { color:#FAFAFA; }
+            .rbento a.vlink, .rbento button.vlink { color:#FAFAFA; font-weight:500; transition:color 0.2s ease; }
+            .rbento a.vlink:hover, .rbento button.vlink:hover { color:#6EE7B7; }
+            .rbento button.vlink { appearance:none; background:none; border:0; padding:0; font:inherit; font-weight:500; text-align:inherit; cursor:pointer; }
+            .rbento button.vlink:focus-visible { outline:2px solid #6EE7B7; outline-offset:2px; border-radius:4px; }
+            .rbento .dot { width:8px; height:8px; border-radius:9999px; background:#34D399; }
+            .rbento .h-hero { font-size:clamp(2.5rem,6vw,4rem); line-height:1.06; letter-spacing:-0.02em; font-weight:500; }
+          `,
+        }}
+      />
+
+      {/* quiet chrome */}
+      <header>
+        <div className="mx-auto flex max-w-6xl items-center justify-end px-6 py-5">
+          <nav className="flex gap-5 text-sm">
+            <a
+              className="link"
+              href="https://github.com/varakornpz"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              className="link"
+              href="https://www.linkedin.com/in/varakornk/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 pt-12 pb-16 md:pt-20">
+        {/* hero: one tight group, readable in three seconds */}
+        <section>
+          <h1 className="h-hero">Varakorn Kaewmanee</h1>
+          <p className="mt-4 max-w-3xl text-[15px] leading-7 text-[#A1A1AA]">
+            Second-year Computer Engineering student at Kasetsart University. I
+            build and ship websites, Discord bots and small tools.
+          </p>
+          <p className="mt-4 flex items-center gap-2.5 text-sm text-[#A1A1AA]">
+            <span className="dot" />
+            Building something new right now
+          </p>
+        </section>
+
+        {/* 01 · About — one full-width card, two equal columns */}
+        <section className="mt-16">
+          <SectionLabel order="01" title="About" />
+          <div className="card mt-4 grid grid-cols-1 gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-8">
+            <div>
+              <p className="text-[15px] leading-7 text-[#A1A1AA]">
+                Second-year Computer Engineering student at Kasetsart University.
+                I spend my free time coding and put what I finish online.
+              </p>
+              <dl className="mt-6 flex flex-col divide-y divide-[#27272A] text-sm">
+                {facts.map((f) => (
+                  <div key={f.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                    <dt className="muted">{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div>
+              <p className="slabel">Contact</p>
+              <ContactList />
+            </div>
           </div>
-        </div> */}
+        </section>
 
+        {/* 02 · Stack — three equal cards, one row */}
+        <section className="mt-16">
+          <SectionLabel order="02" title="Stack" />
+          <p className="slabel mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-[5px]">
+              <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-[#34D399]" />
+              Using now
+            </span>
+            <span className="inline-flex items-center gap-[5px]">
+              <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-[#52525B]" />
+              Used before
+            </span>
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {stackGroups.map((g) => (
+              <div key={g.label} className="card p-6">
+                <p className="text-sm font-medium">{g.label}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {[...g.items]
+                    .sort(
+                      (a, b) =>
+                        (a.status === "now" ? 0 : 1) -
+                        (b.status === "now" ? 0 : 1),
+                    )
+                    .map((it) => (
+                      <span
+                        key={it.name}
+                        className="tag inline-flex items-center gap-[5px]"
+                      >
+                        <span
+                          aria-hidden
+                          className={`h-1.5 w-1.5 flex-none rounded-full ${
+                            it.status === "now" ? "bg-[#34D399]" : "bg-[#52525B]"
+                          }`}
+                        />
+                        {it.name}
+                      </span>
+                    ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-          {/* <h1 className="text-white sm:text-2xl text-xl mt-6">My Skills</h1>
-          <div className="text-xl italic sm:pl-5 pl-2 flex flex-col sm:mt-4 mt-1 gap-3">
-              <h1 className='text-white font-bold'>Frontend</h1>
-              <FrontendSkill/>
-              <h1 className='text-white font-bold'>Backend</h1>
-              <BackendSkill/>
-              <h1 className='text-white font-bold'>Others</h1>
-              <Other/>
-          </div> */}
+        {/* 03 · Projects — two cards with identical structure */}
+        <section className="mt-16">
+          <SectionLabel order="03" title="Projects" />
+          <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {projects.map((p) => (
+              <a
+                key={p.name}
+                className="card group flex flex-col p-4"
+                href={p.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="rounded-xl object-cover object-top"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 rounded-xl bg-gradient-to-t from-[rgba(10,10,10,0.55)] to-transparent"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <p className="font-medium">{p.name}</p>
+                    <IoMdOpen
+                      aria-hidden="true"
+                      className="card-open h-[1em] w-[1em] flex-none"
+                    />
+                  </div>
+                  <p className="mt-2 text-sm leading-6 text-[#A1A1AA]">{p.blurb}</p>
+                  <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                    {p.tags.map((t) => (
+                      <span key={t} className="tag">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
 
-
-
-          {/* <div className='flex flex-col justify-center items-center mt-20'>
-            <h1 className='text-xl font-bold text-white'>Contact</h1>
-            <div className='flex flex-row text-slate-300 gap-1'>
-              <p>Email :</p>
-              <p>varakorn2324@gmail.com</p>
-            </div>
-            <div className='flex flex-row text-slate-300 gap-1'>
-              <p>Facebook :</p>
-              <a className='text-sky-500' href="https://www.facebook.com/profile.php?id=100029589252616" target='_blank'>Pleum Varakorn</a>
-            </div>
-          </div> */}
+      <footer>
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 pb-10 text-sm">
+          <span className="muted">profile.varakorn.net</span>
+          <span className="muted">© 2026</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
