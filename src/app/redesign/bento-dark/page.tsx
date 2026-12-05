@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ContactList from "./ContactList";
 
 export const metadata: Metadata = {
   title: "Bento dark mockup — Varakorn Kaewmanee",
 };
-
-const socials = [
-  { label: "GitHub", value: "github.com/varakornpz", href: "https://github.com/varakornpz" },
-  { label: "Instagram", value: "@pleum_ppez", href: "https://www.instagram.com/pleum_ppez" },
-  {
-    label: "Facebook",
-    value: "Pleum Varakorn",
-    href: "https://www.facebook.com/profile.php?id=100029589252616",
-  },
-  { label: "Email", value: "varakorn2324@gmail.com", href: "mailto:varakorn2324@gmail.com" },
-];
 
 const facts = [
   { label: "Location", value: "Surat Thani, Thailand" },
@@ -79,8 +69,10 @@ export default function BentoDarkMockup() {
             .rbento .slabel { color:#A1A1AA; font-size:12px; line-height:16px; letter-spacing:0.02em; }
             .rbento a.link { color:#A1A1AA; transition:color 0.2s ease; }
             .rbento a.link:hover { color:#FAFAFA; }
-            .rbento a.vlink { color:#FAFAFA; font-weight:500; transition:color 0.2s ease; }
-            .rbento a.vlink:hover { color:#6EE7B7; }
+            .rbento a.vlink, .rbento button.vlink { color:#FAFAFA; font-weight:500; transition:color 0.2s ease; }
+            .rbento a.vlink:hover, .rbento button.vlink:hover { color:#6EE7B7; }
+            .rbento button.vlink { appearance:none; background:none; border:0; padding:0; font:inherit; font-weight:500; text-align:inherit; cursor:pointer; }
+            .rbento button.vlink:focus-visible { outline:2px solid #6EE7B7; outline-offset:2px; border-radius:4px; }
             .rbento .dot { width:8px; height:8px; border-radius:9999px; background:#34D399; }
             .rbento .h-hero { font-size:clamp(2.5rem,6vw,4rem); line-height:1.06; letter-spacing:-0.02em; font-weight:500; }
           `,
@@ -150,16 +142,7 @@ export default function BentoDarkMockup() {
 
             <div>
               <p className="slabel">Contact</p>
-              <ul className="mt-2 flex flex-col divide-y divide-[#27272A] text-sm">
-                {socials.map((s) => (
-                  <li key={s.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                    <span className="muted">{s.label}</span>
-                    <a className="vlink break-all" href={s.href} target="_blank" rel="noreferrer">
-                      {s.value}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <ContactList />
             </div>
           </div>
         </section>
