@@ -49,6 +49,7 @@ There is no test suite; lint + typecheck are the verification.
 Refined over 11 review rounds; keep these decisions when touching the UI.
 
 - Tokens: background `#0A0A0A` · cards `#18181B` with border `#27272A` · foreground `#FAFAFA` · muted `#A1A1AA` · accent emerald `#34D399` · hover emerald `#6EE7B7` · radius 24px · font Inter (`next/font` in `layout.tsx`, exposed as `--font-inter` and used via `var(--font-inter)`).
+- Home background: a faint grid aligned to the content column edges, fading out below the hero, over a soft neutral top light and fine grain (CSS only, static, no color tint); it lives on `.rbento` and `.rbento::before` in `page.tsx`.
 - Quiet chrome: one bright element per page; everything else stays muted.
 - Hover scale only on interactive cards (`a.card`, `scale(1.02)`) — never on static cards or chips.
 - Stack chips carry a status dot: `now` = emerald `#34D399`, `past` = `#52525B`; sort `now` first with a stable sort at render, and keep the legend above the grid.

@@ -58,7 +58,7 @@ const projects = [
     href: "https://stackybit.com/",
     image: "/image/stackybit.png",
     blurb:
-      "My project hub — a home for everything I build, including StackyCraft.",
+      "My project hub — a home for everything I build, including\u00a0StackyCraft.",
     tags: ["SvelteKit", "Tailwind CSS"],
   },
   {
@@ -66,7 +66,7 @@ const projects = [
     href: "https://stackybit.com/discord/bot/stackycraft",
     image: "/image/stackycraft.png",
     blurb:
-      "A Discord bot that checks Java and Bedrock Minecraft servers and posts live status, player count and version in the channel.",
+      "A Discord bot that checks Java and Bedrock Minecraft servers and posts live status, player count and version in the\u00a0channel.",
     tags: ["Elysia", "Stripe"],
   },
 ];
@@ -85,7 +85,16 @@ export default function Home() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            .rbento { background:#0A0A0A; color:#FAFAFA; font-family:var(--font-inter),ui-sans-serif,sans-serif; color-scheme:dark; }
+            /* background: grain over a soft top light; grain opacity is baked into the SVG tile */
+            .rbento { position:relative; isolation:isolate; container-type:inline-size; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),radial-gradient(1100px 620px at 50% -140px,rgba(255,255,255,0.065),transparent 70%),#0A0A0A; color:#FAFAFA; font-family:var(--font-inter),ui-sans-serif,sans-serif; color-scheme:dark; }
+            /* background grid: lines sit on the content column edges (69rem = max-w-6xl minus px-6) and fade out below the hero */
+            .rbento::before { content:""; position:absolute; z-index:-1; inset:0 0 auto 0; height:720px;
+              --col:min(69rem, 100cqw - 3rem); --cols:8; --cell:calc(var(--col) / var(--cols));
+              background-image:linear-gradient(to right,rgba(255,255,255,0.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.09) 1px,transparent 1px);
+              background-size:var(--cell) var(--cell); background-position:calc((100cqw - var(--col)) / 2) -1px;
+              mask-image:radial-gradient(ellipse 72% 100% at 50% 0%,#000 20%,transparent 100%); }
+            @media (min-width:640px) { .rbento::before { --cols:16; } }
+            @media (min-width:1024px) { .rbento::before { --cols:23; } }
             .rbento .card { background:#18181B; border:1px solid #27272A; border-radius:24px; box-shadow:0 4px 6px rgba(0,0,0,0.4); }
             @media (prefers-reduced-motion: no-preference) {
               .rbento a.card { transition:transform 0.2s ease; }
@@ -136,9 +145,13 @@ export default function Home() {
         {/* hero: one tight group, readable in three seconds */}
         <section>
           <h1 className="h-hero">Varakorn Kaewmanee</h1>
-          <p className="mt-4 max-w-3xl text-[15px] leading-7 text-[#A1A1AA]">
-            Second-year Computer Engineering student at Kasetsart University. I
-            build and ship websites and small tools.
+          <p className="mt-4 max-w-3xl text-balance text-[15px] leading-7 text-[#A1A1AA]">
+            <span className="sm:block">
+              Second-year Computer Engineering student at&nbsp;Kasetsart&nbsp;University.
+            </span>{" "}
+            <span className="sm:block">
+              I&nbsp;build and ship websites and some&nbsp;tools.
+            </span>
           </p>
           <p className="mt-4 flex items-center gap-2.5 text-sm text-[#A1A1AA]">
             <span className="dot" />
@@ -151,9 +164,10 @@ export default function Home() {
           <SectionLabel order="01" title="About" />
           <div className="card mt-4 grid grid-cols-1 gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-8">
             <div>
-              <p className="text-[15px] leading-7 text-[#A1A1AA]">
-                Most of what I build starts as a free-time project, and I put
-                what I finish online.
+              <p className="text-pretty text-[15px] leading-7 text-[#A1A1AA]">
+                Most of what I&nbsp;build starts as a{" "}
+                <span className="whitespace-nowrap">free-time</span> project, and I
+                put what I&nbsp;finish online.
               </p>
               <dl className="mt-6 flex flex-col divide-y divide-[#27272A] text-sm">
                 {facts.map((f) => (
@@ -172,7 +186,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 02 · Stack — three equal cards, one row */}
+        {/* 02 · Stack — three equal cards, one row from lg up, stacked below */}
         <section className="mt-16">
           <SectionLabel order="02" title="Stack" />
           <p className="slabel mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -185,7 +199,7 @@ export default function Home() {
               Used in the past
             </span>
           </p>
-          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {stackGroups.map((g) => (
               <div key={g.label} className="card p-6">
                 <p className="text-sm font-medium">{g.label}</p>
@@ -249,7 +263,7 @@ export default function Home() {
                       className="card-open h-[1em] w-[1em] flex-none"
                     />
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#A1A1AA]">{p.blurb}</p>
+                  <p className="mt-2 text-pretty text-sm leading-6 text-[#A1A1AA]">{p.blurb}</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-4">
                     {p.tags.map((t) => (
                       <span key={t} className="tag">
@@ -265,9 +279,9 @@ export default function Home() {
       </main>
 
       <footer>
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 pb-10 text-sm">
-          <span className="muted">profile.varakorn.net</span>
-          <span className="muted">© 2026 Varakorn Kaewmanee</span>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 pb-10 text-sm">
+          <span className="muted whitespace-nowrap">profile.varakorn.net</span>
+          <span className="muted whitespace-nowrap">© 2026 Varakorn Kaewmanee</span>
         </div>
       </footer>
     </div>
