@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase : new URL("https://profile.varakorn.net"),
   title: "Varakorn Kaewmanee",
   description:
-    "Second-year Computer Engineering student at Kasetsart University. I build and ship websites, Discord bots and small tools.",
+    "Second-year Computer Engineering student at Kasetsart University. I build and ship websites and small tools.",
   icons : {
     icon : "/varakorn_favicon.png"
   }

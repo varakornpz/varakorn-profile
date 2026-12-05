@@ -138,7 +138,7 @@ export default function Home() {
           <h1 className="h-hero">Varakorn Kaewmanee</h1>
           <p className="mt-4 max-w-3xl text-[15px] leading-7 text-[#A1A1AA]">
             Second-year Computer Engineering student at Kasetsart University. I
-            build and ship websites, Discord bots and small tools.
+            build and ship websites and small tools.
           </p>
           <p className="mt-4 flex items-center gap-2.5 text-sm text-[#A1A1AA]">
             <span className="dot" />
