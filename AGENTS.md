@@ -1,0 +1,61 @@
+# AGENTS.md
+
+## Project Overview
+
+Personal portfolio website of varakornpz built with Next.js 14 (App Router).
+Deploy target is Vercel (see "Deploy on Vercel" in README.md).
+
+## Stack
+
+- Next.js 14.1.3 (App Router, `src/app/`), React 18, TypeScript 5
+- Tailwind CSS 3, react-icons 5
+- ESLint 8 with `eslint-config-next` (see `.eslintrc.json`)
+
+## Package Manager
+
+- Bun is the only package manager; `bun.lock` is the single lockfile.
+- Never run `npm install` / `yarn` / `pnpm install`, and never create `package-lock.json`, `yarn.lock`, or `pnpm-lock.yaml`.
+
+## Commands
+
+- `bun run dev` — dev server on http://localhost:3000
+- `bun run build` — production build
+- `bun run start` — run the production build
+- `bun run lint` — ESLint
+- `bun x tsc --noEmit` — typecheck
+
+## Quality Gate
+
+Before finishing any task, both must pass:
+
+- `bun run lint`: zero errors and zero warnings.
+- `bun x tsc --noEmit`: no type errors.
+
+There is no test suite; lint + typecheck are the verification.
+
+## Code Conventions
+
+- Pages in `src/app/` must have a default export (`export default function ...`).
+- Components are PascalCase (`Navbar.tsx`, `CustomLink.tsx`); keep default exports at the end of the file.
+- Follow the Rules of Hooks strictly: call hooks (e.g. `usePathname`) only at the top level of React components.
+- Style with Tailwind utility classes in `className`; avoid inline CSS.
+
+## Structure
+
+- `src/app/` — routes and page-level components (`/`, `/project`; `/about` exists but is not linked in the navbar).
+- `src/app/components/` — shared components (`Navbar`, `CustomLink`).
+- `public/` — static assets (images, SVG icons).
+
+## Git
+
+- Default branch is `main` (there is no `master`).
+- Commit messages: short, lowercase, imperative (e.g. "add techstack section to projectcard").
+
+## Subagents
+
+- On the OpenCode Go provider (`opencode-go`), always dispatch subagent work to `opencode-go/glm-5.3-flash` (GLM-5.3-Flash), unless explicitly instructed otherwise.
+
+## Do Not Touch
+
+- Generated files: `.next/`, `node_modules/`, `next-env.d.ts`, `tsconfig.tsbuildinfo`.
+- Do not edit `bun.lock` unless the task directly changes dependencies.
