@@ -57,7 +57,7 @@ There is no test suite; lint + typecheck are the verification.
 
 ## Subagents
 
-- On the OpenCode Go provider (`opencode-go`), always dispatch subagent work to `opencode-go/glm-5.3-flash` (GLM-5.3-Flash), unless explicitly instructed otherwise.
+- On the OpenCode Go provider (`opencode-go`), always dispatch subagent work to `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1017), unless explicitly instructed otherwise.
 
 ## Do Not Touch
 
