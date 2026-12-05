@@ -33,6 +33,10 @@ Before finishing any task, both must pass:
 
 There is no test suite; lint + typecheck are the verification.
 
+## Worklog
+
+- After each task passes review, the orchestrator appends a summary to `worklog/YYYY-MM-DD.md` (one file per day), following the format in `worklog/README.md`.
+
 ## Code Conventions
 
 - Pages in `src/app/` must have a default export (`export default function ...`).
