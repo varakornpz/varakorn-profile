@@ -194,17 +194,26 @@ export default function BentoDarkMockup() {
               <div key={g.label} className="card p-6">
                 <p className="text-sm font-medium">{g.label}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {g.items.map((it) => (
-                    <span key={it.name} className="tag inline-flex items-center gap-[5px]">
+                  {[...g.items]
+                    .sort(
+                      (a, b) =>
+                        (a.status === "now" ? 0 : 1) -
+                        (b.status === "now" ? 0 : 1),
+                    )
+                    .map((it) => (
                       <span
-                        aria-hidden
-                        className={`h-1.5 w-1.5 flex-none rounded-full ${
-                          it.status === "now" ? "bg-[#34D399]" : "bg-[#52525B]"
-                        }`}
-                      />
-                      {it.name}
-                    </span>
-                  ))}
+                        key={it.name}
+                        className="tag inline-flex items-center gap-[5px]"
+                      >
+                        <span
+                          aria-hidden
+                          className={`h-1.5 w-1.5 flex-none rounded-full ${
+                            it.status === "now" ? "bg-[#34D399]" : "bg-[#52525B]"
+                          }`}
+                        />
+                        {it.name}
+                      </span>
+                    ))}
                 </div>
               </div>
             ))}
