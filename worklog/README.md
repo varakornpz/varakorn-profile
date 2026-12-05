@@ -11,11 +11,12 @@ A work journal for this repo. It records work done here — by humans or agents 
   - What was done
   - Verification results
   - Related commit hashes
+  - Who executed it and who reviewed it, with the model (e.g. "executed by GLM-5.3-Flash subagent, reviewed and committed by GLM-5.3 orchestrator")
 
 ## Rules
 
 - Keep entries short, factual, and specific. Do not guess or speculate.
-- Write in the working language of the session that did the work.
+- Write entries in English.
 
 ## Ownership
 
