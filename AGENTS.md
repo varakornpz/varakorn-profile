@@ -35,7 +35,7 @@ There is no test suite; lint + typecheck are the verification.
 
 ## Worklog
 
-- After each task passes review, the orchestrator appends a summary to `worklog/YYYY-MM-DD.md` (one file per day), following the format in `worklog/README.md`.
+- After each task passes review, the orchestrator records it as one work instance per file: `worklog/YYYY-MM-DD-HHMM.md` (time = when the task completed; on a same-minute collision append the occurrence number, e.g. `...-1215-2.md`), following the format in `worklog/README.md`.
 
 ## Code Conventions
 
