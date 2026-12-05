@@ -82,8 +82,7 @@ export default function BentoDarkMockup() {
 
       {/* quiet chrome */}
       <header>
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <span className="text-sm font-medium">Varakorn Kaewmanee</span>
+        <div className="mx-auto flex max-w-6xl items-center justify-end px-6 py-5">
           <nav className="flex gap-5 text-sm">
             <a
               className="link"
