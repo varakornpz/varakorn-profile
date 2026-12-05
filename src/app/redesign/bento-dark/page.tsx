@@ -19,7 +19,7 @@ const socials = [
 
 const facts = [
   { label: "Location", value: "Surat Thani, Thailand" },
-  { label: "Focus", value: "Websites, bots, small tools" },
+  { label: "Focus", value: "Websites, Discord bots, small tools" },
 ];
 
 const stackGroups = [
@@ -42,15 +42,17 @@ const projects = [
     name: "Stackybit",
     href: "https://stackybit.com/",
     image: "/image/stackybit.png",
-    blurb: "A website for some project ja",
-    tags: ["sveltekit", "tailwind"],
+    blurb:
+      "My personal site and project hub — a home for the projects I build, including StackyCraft.",
+    tags: ["SvelteKit", "Tailwind"],
   },
   {
     name: "StackyCraft",
     href: "https://stackybit.com/discord/bot/stackycraft",
     image: "/image/stackycraft.png",
-    blurb: "A Discord bot for pinging Minecraft servers",
-    tags: ["elysia", "stripe"],
+    blurb:
+      "A Discord bot that pings Minecraft servers — Java or Bedrock — and shows live status, player count and version right in the channel.",
+    tags: ["Elysia", "Stripe"],
   },
 ];
 
@@ -118,8 +120,8 @@ export default function BentoDarkMockup() {
         <section>
           <h1 className="h-hero">Varakorn Kaewmanee</h1>
           <p className="mt-4 max-w-3xl text-[15px] leading-7 text-[#A1A1AA]">
-            Grade 12 student at Surat Thani School, building websites, bots and
-            small tools.
+            Grade 12 student at Surat Thani School. I build and ship websites,
+            Discord bots and small tools.
           </p>
           <p className="mt-4 flex items-center gap-2.5 text-sm text-[#A1A1AA]">
             <span className="dot" />
@@ -134,7 +136,7 @@ export default function BentoDarkMockup() {
             <div>
               <p className="text-[15px] leading-7 text-[#A1A1AA]">
                 Grade 12 student at Surat Thani School, Surat Thani, Thailand. I
-                like to code in my free time and ship the results here.
+                spend my free time coding and put what I finish online.
               </p>
               <dl className="mt-6 flex flex-col divide-y divide-[#27272A] text-sm">
                 {facts.map((f) => (
