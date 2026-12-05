@@ -32,7 +32,8 @@ const stackGroups: { label: string; items: StackItem[] }[] = [
       { name: "Node.js", status: "now" },
       { name: "Express.js", status: "past" },
       { name: "Elysia", status: "now" },
-      { name: "Prisma", status: "now" },
+      { name: "Prisma ORM", status: "now" },
+      { name: "PostgreSQL", status: "now" },
       { name: "Go", status: "now" },
       { name: "MySQL", status: "past" },
       { name: "Supabase", status: "now" },
@@ -279,9 +280,8 @@ export default function Home() {
       </main>
 
       <footer>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 pb-10 text-sm">
-          <span className="muted whitespace-nowrap">profile.varakorn.net</span>
-          <span className="muted whitespace-nowrap">© 2026 Varakorn Kaewmanee</span>
+        <div className="mx-auto max-w-6xl px-6 pb-10 text-sm">
+          <p className="muted">© 2026 Varakorn Kaewmanee</p>
         </div>
       </footer>
     </div>
