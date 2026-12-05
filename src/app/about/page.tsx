@@ -1,16 +1,5 @@
-import BasicInfo from "./BasicInfo"
+import { redirect } from "next/navigation";
 
-
-
-const AboutPage = ()=>{
-    return(
-        <div className="h-screen bg-gray-900">
-
-            <div>
-                <BasicInfo/>
-            </div>
-        </div>
-    )
+export default function About() {
+  redirect("/");
 }
-
-export default AboutPage;
