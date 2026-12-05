@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const facts = [
-  { label: "Location", value: "Surat Thani, Thailand" },
+  { label: "Location", value: "Bangkok, Thailand" },
   { label: "Focus", value: "Websites, Discord bots, small tools" },
 ];
 
