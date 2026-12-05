@@ -95,11 +95,11 @@ export default function BentoDarkMockup() {
             </a>
             <a
               className="link"
-              href="https://www.instagram.com/pleum_ppez"
+              href="https://www.linkedin.com/in/varakornk/"
               target="_blank"
               rel="noreferrer"
             >
-              Instagram
+              LinkedIn
             </a>
             <Link className="link" href="/redesign">
               All mockups

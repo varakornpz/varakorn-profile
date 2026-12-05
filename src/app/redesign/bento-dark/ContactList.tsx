@@ -9,11 +9,10 @@ const ICON_CLASS = "ml-1 inline-block h-[1em] w-[1em]";
 
 const links = [
   { label: "GitHub", value: "github.com/varakornpz", href: "https://github.com/varakornpz" },
-  { label: "Instagram", value: "@pleum_ppez", href: "https://www.instagram.com/pleum_ppez" },
   {
-    label: "Facebook",
-    value: "Pleum Varakorn",
-    href: "https://www.facebook.com/profile.php?id=100029589252616",
+    label: "LinkedIn",
+    value: "linkedin.com/in/varakornk",
+    href: "https://www.linkedin.com/in/varakornk/",
   },
 ];
 
