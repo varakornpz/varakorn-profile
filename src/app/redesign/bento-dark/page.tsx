@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { IoMdOpen } from "react-icons/io";
 import ContactList from "./ContactList";
 
 export const metadata: Metadata = {
@@ -93,6 +94,8 @@ export default function BentoDarkMockup() {
             .rbento .card { background:#18181B; border:1px solid #27272A; border-radius:24px; box-shadow:0 4px 6px rgba(0,0,0,0.4); }
             .rbento a.card { transition:transform 0.2s ease; }
             .rbento a.card:hover { transform:scale(1.02); }
+            .rbento .card-open { color:#A1A1AA; transition:color 0.2s ease; }
+            .rbento a.card:hover .card-open { color:#6EE7B7; }
             .rbento .tag { background:#27272A; border-radius:6px; padding:4px 10px; font-size:12px; line-height:16px; color:#D4D4D8; }
             .rbento .muted { color:#A1A1AA; }
             .rbento .slabel { color:#A1A1AA; font-size:12px; line-height:16px; letter-spacing:0.02em; }
@@ -247,7 +250,10 @@ export default function BentoDarkMockup() {
                 <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
                   <div className="flex items-baseline justify-between gap-4">
                     <p className="font-medium">{p.name}</p>
-                    <span className="vlink text-sm">Visit site</span>
+                    <IoMdOpen
+                      aria-hidden="true"
+                      className="card-open h-[1em] w-[1em] flex-none"
+                    />
                   </div>
                   <p className="mt-2 text-sm leading-6 text-[#A1A1AA]">{p.blurb}</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-4">
