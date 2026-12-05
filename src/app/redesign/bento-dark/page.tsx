@@ -12,18 +12,47 @@ const facts = [
   { label: "Focus", value: "Websites, Discord bots, small tools" },
 ];
 
-const stackGroups = [
+type StackStatus = "now" | "past";
+
+type StackItem = { name: string; status: StackStatus };
+
+const stackGroups: { label: string; items: StackItem[] }[] = [
   {
     label: "Frontend",
-    items: ["JavaScript", "TypeScript", "React", "Redux", "Next.js", "Tailwind", "Bootstrap", "Bulma"],
+    items: [
+      { name: "JavaScript", status: "now" },
+      { name: "TypeScript", status: "now" },
+      { name: "React", status: "now" },
+      { name: "Redux", status: "past" },
+      { name: "Next.js", status: "now" },
+      { name: "Tailwind", status: "now" },
+      { name: "Bootstrap", status: "past" },
+      { name: "Bulma", status: "past" },
+    ],
   },
   {
     label: "Backend",
-    items: ["Node.js", "Express", "Elysia", "Prisma", "MySQL", "Supabase"],
+    items: [
+      { name: "Node.js", status: "now" },
+      { name: "Express", status: "past" },
+      { name: "Elysia", status: "now" },
+      { name: "Prisma", status: "now" },
+      { name: "MySQL", status: "past" },
+      { name: "Supabase", status: "now" },
+    ],
   },
   {
     label: "Other",
-    items: ["C", "C++", "C#", "Python", "Ubuntu", "Premiere Pro", "After Effects", "Photoshop"],
+    items: [
+      { name: "C", status: "now" },
+      { name: "C++", status: "now" },
+      { name: "C#", status: "past" },
+      { name: "Python", status: "now" },
+      { name: "Ubuntu", status: "now" },
+      { name: "Premiere Pro", status: "past" },
+      { name: "After Effects", status: "past" },
+      { name: "Photoshop", status: "past" },
+    ],
   },
 ];
 
@@ -150,14 +179,30 @@ export default function BentoDarkMockup() {
         {/* 02 · Stack — three equal cards, one row */}
         <section className="mt-16">
           <SectionLabel order="02" title="Stack" />
+          <p className="slabel mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="inline-flex items-center gap-[5px]">
+              <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-[#34D399]" />
+              Using now
+            </span>
+            <span className="inline-flex items-center gap-[5px]">
+              <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-[#52525B]" />
+              Used before
+            </span>
+          </p>
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {stackGroups.map((g) => (
               <div key={g.label} className="card p-6">
                 <p className="text-sm font-medium">{g.label}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {g.items.map((it) => (
-                    <span key={it} className="tag">
-                      {it}
+                    <span key={it.name} className="tag inline-flex items-center gap-[5px]">
+                      <span
+                        aria-hidden
+                        className={`h-1.5 w-1.5 flex-none rounded-full ${
+                          it.status === "now" ? "bg-[#34D399]" : "bg-[#52525B]"
+                        }`}
+                      />
+                      {it.name}
                     </span>
                   ))}
                 </div>
