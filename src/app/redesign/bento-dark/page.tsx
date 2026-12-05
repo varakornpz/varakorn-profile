@@ -34,9 +34,10 @@ const stackGroups: { label: string; items: StackItem[] }[] = [
     label: "Backend",
     items: [
       { name: "Node.js", status: "now" },
-      { name: "Express", status: "past" },
+      { name: "Express.js", status: "past" },
       { name: "Elysia", status: "now" },
       { name: "Prisma", status: "now" },
+      { name: "Go", status: "now" },
       { name: "MySQL", status: "past" },
       { name: "Supabase", status: "now" },
     ],
@@ -46,12 +47,10 @@ const stackGroups: { label: string; items: StackItem[] }[] = [
     items: [
       { name: "C", status: "now" },
       { name: "C++", status: "now" },
-      { name: "C#", status: "past" },
-      { name: "Python", status: "now" },
+      { name: "Python", status: "past" },
       { name: "Ubuntu", status: "now" },
       { name: "Premiere Pro", status: "past" },
       { name: "After Effects", status: "past" },
-      { name: "Photoshop", status: "past" },
     ],
   },
 ];
