@@ -21,7 +21,7 @@ export default function NotFound() {
         <p className="slabel">404 · Not found</p>
         <h1 className="h-404 mt-4">Nothing here.</h1>
         <p className="muted mt-4 text-[15px] leading-7">
-          The link may be broken or the page has moved. Everything lives on the
+          The link may be broken, or the page may have moved. Everything is on the
           home page.
         </p>
         <Link className="vlink mt-8 inline-block text-sm" href="/">

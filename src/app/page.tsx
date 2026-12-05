@@ -4,7 +4,7 @@ import ContactList from "./ContactList";
 
 const facts = [
   { label: "Location", value: "Bangkok, Thailand" },
-  { label: "Focus", value: "Websites, Discord bots, small tools" },
+  { label: "Focus", value: "Web and backend" },
 ];
 
 type StackStatus = "now" | "past";
@@ -20,7 +20,8 @@ const stackGroups: { label: string; items: StackItem[] }[] = [
       { name: "React", status: "now" },
       { name: "Redux", status: "past" },
       { name: "Next.js", status: "now" },
-      { name: "Tailwind", status: "now" },
+      { name: "SvelteKit", status: "now" },
+      { name: "Tailwind CSS", status: "now" },
       { name: "Bootstrap", status: "past" },
       { name: "Bulma", status: "past" },
     ],
@@ -35,6 +36,7 @@ const stackGroups: { label: string; items: StackItem[] }[] = [
       { name: "Go", status: "now" },
       { name: "MySQL", status: "past" },
       { name: "Supabase", status: "now" },
+      { name: "Stripe", status: "now" },
     ],
   },
   {
@@ -56,15 +58,15 @@ const projects = [
     href: "https://stackybit.com/",
     image: "/image/stackybit.png",
     blurb:
-      "My personal site and project hub — a home for the projects I build, including StackyCraft.",
-    tags: ["SvelteKit", "Tailwind"],
+      "My project hub — a home for everything I build, including StackyCraft.",
+    tags: ["SvelteKit", "Tailwind CSS"],
   },
   {
     name: "StackyCraft",
     href: "https://stackybit.com/discord/bot/stackycraft",
     image: "/image/stackycraft.png",
     blurb:
-      "A Discord bot that pings Minecraft servers — Java or Bedrock — and shows live status, player count and version right in the channel.",
+      "A Discord bot that checks Java and Bedrock Minecraft servers and posts live status, player count and version in the channel.",
     tags: ["Elysia", "Stripe"],
   },
 ];
@@ -140,7 +142,7 @@ export default function Home() {
           </p>
           <p className="mt-4 flex items-center gap-2.5 text-sm text-[#A1A1AA]">
             <span className="dot" />
-            Building something new right now
+            Currently building something new
           </p>
         </section>
 
@@ -150,8 +152,8 @@ export default function Home() {
           <div className="card mt-4 grid grid-cols-1 gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-8">
             <div>
               <p className="text-[15px] leading-7 text-[#A1A1AA]">
-                Second-year Computer Engineering student at Kasetsart University.
-                I spend my free time coding and put what I finish online.
+                Most of what I build starts as a free-time project, and I put
+                what I finish online.
               </p>
               <dl className="mt-6 flex flex-col divide-y divide-[#27272A] text-sm">
                 {facts.map((f) => (
@@ -180,7 +182,7 @@ export default function Home() {
             </span>
             <span className="inline-flex items-center gap-[5px]">
               <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-[#52525B]" />
-              Used before
+              Used in the past
             </span>
           </p>
           <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -265,7 +267,7 @@ export default function Home() {
       <footer>
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 pb-10 text-sm">
           <span className="muted">profile.varakorn.net</span>
-          <span className="muted">© 2026</span>
+          <span className="muted">© 2026 Varakorn Kaewmanee</span>
         </div>
       </footer>
     </div>
