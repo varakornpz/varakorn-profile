@@ -2,7 +2,7 @@ import BasicInfo from "./BasicInfo"
 
 
 
-export default ()=>{
+const AboutPage = ()=>{
     return(
         <div className="h-screen bg-gray-900">
 
@@ -12,3 +12,5 @@ export default ()=>{
         </div>
     )
 }
+
+export default AboutPage;

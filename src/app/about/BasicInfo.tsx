@@ -1,4 +1,4 @@
-export default ()=>{
+const BasicInfo = ()=>{
 
 
     return(
@@ -18,3 +18,5 @@ export default ()=>{
             </div>
     )
 }
+
+export default BasicInfo;

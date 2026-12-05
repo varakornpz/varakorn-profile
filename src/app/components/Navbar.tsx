@@ -7,7 +7,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation"
 import './navbar.css'
 
-const mainNavbar = ()=>{
+const MainNavbar = ()=>{
   const pathname = usePathname()
   const pathToShow = ['/' , '/about' , "/project"]
   return (
@@ -21,7 +21,7 @@ const mainNavbar = ()=>{
 
 const Navbar = () => {
   return (
-    mainNavbar()
+    <MainNavbar />
   );
 };
 

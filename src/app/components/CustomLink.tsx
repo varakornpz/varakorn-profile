@@ -8,7 +8,7 @@ type Props = {
     icon : React.ReactNode ,
     children : React.ReactNode
 }
-export default (props : Props)=>{
+const CustomLink = (props : Props)=>{
     const pathname = usePathname()
     const {to  , icon , children} = props
     return(
@@ -20,3 +20,5 @@ export default (props : Props)=>{
         </Link>
     )
 }
+
+export default CustomLink;

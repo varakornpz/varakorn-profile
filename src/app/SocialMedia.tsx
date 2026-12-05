@@ -1,6 +1,6 @@
 import { BiLogoGithub ,  BiLogoInstagramAlt } from "react-icons/bi";
 
-export default ()=>{
+const SocialMedia = ()=>{
     return(
         <div className="text-white flex flex-row sm:pl-0 pl-2">
             <a href="https://github.com/varakornpz" target="_blank" className="flex flex-row items-center p-2">
@@ -18,3 +18,5 @@ export default ()=>{
         </div>
     )
 }
+
+export default SocialMedia;
