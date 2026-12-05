@@ -62,8 +62,9 @@ export default function BentoDarkMockup() {
           __html: `
             @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
             .rbento { background:#0A0A0A; color:#FAFAFA; font-family:'Inter',ui-sans-serif,sans-serif; color-scheme:dark; }
-            .rbento .card { background:#18181B; border:1px solid #27272A; border-radius:24px; box-shadow:0 4px 6px rgba(0,0,0,0.4); transition:transform 0.2s ease; }
-            .rbento .card:hover { transform:scale(1.02); }
+            .rbento .card { background:#18181B; border:1px solid #27272A; border-radius:24px; box-shadow:0 4px 6px rgba(0,0,0,0.4); }
+            .rbento a.card { transition:transform 0.2s ease; }
+            .rbento a.card:hover { transform:scale(1.02); }
             .rbento .tag { background:#27272A; border-radius:6px; padding:4px 10px; font-size:12px; line-height:16px; color:#D4D4D8; }
             .rbento .muted { color:#A1A1AA; }
             .rbento .slabel { color:#A1A1AA; font-size:12px; line-height:16px; letter-spacing:0.02em; }

@@ -5,7 +5,7 @@ import { IoMdCheckmark, IoMdCopy, IoMdOpen } from "react-icons/io";
 
 const EMAIL = "varakorn2324@gmail.com";
 const COPY_RESET_MS = 1600;
-const ICON_CLASS = "ml-1 inline-block h-[0.75em] w-[0.75em]";
+const ICON_CLASS = "ml-1 inline-block h-[1em] w-[1em]";
 
 const links = [
   { label: "GitHub", value: "github.com/varakornpz", href: "https://github.com/varakornpz" },
